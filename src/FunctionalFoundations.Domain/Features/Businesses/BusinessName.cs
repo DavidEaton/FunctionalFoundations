@@ -14,11 +14,15 @@ public sealed record BusinessName
 
     public string Value { get; }
 
-    public static Result<BusinessName> Create(string? value)
+    public static Result<BusinessName> Create(NonEmptyString value)
     {
-        return NonEmptyString.Create(value)
-            .Ensure(name => name.Value.Length <= MaxLength,
-                $"Business names must be at most {MaxLength} characters long.")
-            .Map(name => new BusinessName(name.Value));
+        if (value is null)
+        {
+            return Result.Failure<BusinessName>("A value is required.");
+        }
+
+        return value.Value.Length > MaxLength
+            ? Result.Failure<BusinessName>($"Business names must be at most {MaxLength} characters long.")
+            : Result.Success(new BusinessName(value.Value));
     }
 }

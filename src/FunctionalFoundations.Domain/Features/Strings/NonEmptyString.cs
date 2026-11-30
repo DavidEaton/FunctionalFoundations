@@ -11,7 +11,7 @@ public sealed record NonEmptyString
 
     public string Value { get; }
 
-    public static Result<NonEmptyString> Create(string? value)
+    public static Result<NonEmptyString> Create(string value)
     {
         return string.IsNullOrWhiteSpace(value)
             ? Result.Failure<NonEmptyString>("A value is required.")

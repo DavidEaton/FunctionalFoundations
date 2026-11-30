@@ -1,18 +1,15 @@
 using FunctionalFoundations.Domain.Features.Businesses;
+using FunctionalFoundations.Domain.Features.Strings;
 using Shouldly;
 
 namespace FunctionalFoundations.Domain.UnitTests.Features.Businesses;
 
 public class BusinessNameTests
 {
-    [Theory]
-    [InlineData(null)]
-    [InlineData("")]
-    [InlineData("   ")]
-    [InlineData("\t\n")]
-    public void CreateRejectsBlankInput(string? input)
+    [Fact]
+    public void CreateRejectsNullAtRuntime()
     {
-        BusinessName.Create(input).IsFailure.ShouldBeTrue();
+        BusinessName.Create(null!).IsFailure.ShouldBeTrue();
     }
 
     [Theory]
@@ -21,7 +18,8 @@ public class BusinessNameTests
     [InlineData(" North Star ")]
     public void CreatePreservesValidInput(string input)
     {
-        var result = BusinessName.Create(input);
+        var name = NonEmptyString.Create(input).Value;
+        var result = BusinessName.Create(name);
 
         result.IsSuccess.ShouldBeTrue();
         result.Value.Value.ShouldBe(input);
@@ -32,7 +30,8 @@ public class BusinessNameTests
     {
         var input = new string('a', 255);
 
-        var result = BusinessName.Create(input);
+        var name = NonEmptyString.Create(input).Value;
+        var result = BusinessName.Create(name);
 
         result.IsSuccess.ShouldBeTrue();
         result.Value.Value.ShouldBe(input);
@@ -41,15 +40,20 @@ public class BusinessNameTests
     [Fact]
     public void CreateRejects256Characters()
     {
-        BusinessName.Create(new string('a', 256)).IsFailure.ShouldBeTrue();
+        var name = NonEmptyString.Create(new string('a', 256)).Value;
+
+        BusinessName.Create(name).IsFailure.ShouldBeTrue();
     }
 
     [Fact]
     public void EqualityUsesTheStoredValue()
     {
-        var first = BusinessName.Create("North Star").Value;
-        var same = BusinessName.Create("North Star").Value;
-        var different = BusinessName.Create("South Star").Value;
+        var north = NonEmptyString.Create("North Star").Value;
+        var south = NonEmptyString.Create("South Star").Value;
+
+        var first = BusinessName.Create(north).Value;
+        var same = BusinessName.Create(north).Value;
+        var different = BusinessName.Create(south).Value;
 
         first.ShouldBe(same);
         first.GetHashCode().ShouldBe(same.GetHashCode());

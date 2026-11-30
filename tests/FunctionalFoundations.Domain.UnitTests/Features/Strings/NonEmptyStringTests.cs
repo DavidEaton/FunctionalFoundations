@@ -12,7 +12,7 @@ public class NonEmptyStringTests
     [InlineData("\t\n")]
     public void CreateRejectsBlankInput(string? input)
     {
-        NonEmptyString.Create(input).IsFailure.ShouldBeTrue();
+        NonEmptyString.Create(input!).IsFailure.ShouldBeTrue();
     }
 
     [Theory]
