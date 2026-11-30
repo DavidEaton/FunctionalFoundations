@@ -14,6 +14,7 @@ public sealed record BusinessName
 
     public string Value { get; }
 
+    /// <summary>Trims surrounding whitespace and accepts names up to 255 UTF-16 code units long.</summary>
     public static Result<BusinessName> Create(NonEmptyString value)
     {
         if (value is null)
@@ -21,8 +22,9 @@ public sealed record BusinessName
             return Result.Failure<BusinessName>("A value is required.");
         }
 
-        return value.Value.Length > MaxLength
+        var normalized = value.Value.Trim();
+        return normalized.Length > MaxLength
             ? Result.Failure<BusinessName>($"Business names must be at most {MaxLength} characters long.")
-            : Result.Success(new BusinessName(value.Value));
+            : Result.Success(new BusinessName(normalized));
     }
 }
