@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FunctionalFoundations.Api/FunctionalFoundations.Api.csproj" />
+    <Project Path="src/FunctionalFoundations.Domain/FunctionalFoundations.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FunctionalFoundations.Domain.UnitTests/FunctionalFoundations.Domain.UnitTests.csproj" />
+  </Folder>
+</Solution>
